@@ -294,7 +294,7 @@ def home():
 </div>
 </section>
 
-<section class="sec sec--paper" data-says="Five more experiments. Each one says what went wrong, too." aria-labelledby="work-h">
+<section class="sec sec--paper" data-says="Six more experiments. Each one says what went wrong, too." aria-labelledby="work-h">
 <div class="wrap">
 <div class="list-head"><div><p class="eyebrow mono">More experiments</p><h2 id="work-h">The rest of the bench</h2></div>
 <a class="pill" href="/work/">All experiments {ARROW}</a></div>
@@ -345,14 +345,14 @@ def home():
 # ------------------------------------------------------------------ WORK index
 def work_index():
     t = "Experiments: Data Analysis Projects by Anuj Nagar"
-    d = "Six data analysis experiments in Python, Power BI, Excel and pytest, each with the question, the method, the result and the caveat. Plus a shelf of early sketches."
+    d = "Seven data analysis experiments in Python, SQL, Power BI, Excel and pytest, each with the question, the method, the result and the caveat. Plus early sketches."
     items = [{"@type": "ListItem", "position": i + 1, "url": f'{SITE}/work/{p["slug"]}/', "name": p["title"]} for i, p in enumerate(PROJECTS)]
     ld = {"@context": "https://schema.org", "@graph": [PERSON, WEBSITE, crumbs_ld([("Home", "/"), ("Experiments", "/work/")]),
           {"@type": "CollectionPage", "name": t, "url": SITE + "/work/", "mainEntity": {"@type": "ItemList", "itemListElement": items}}]}
     return head(t, d, "/work/", ld=ld) + f'''<body>
 {nav("work", "light")}
 <main id="main">
-<section class="sec sec--navy case-hero" data-says="Six entries. Every one has a <mark>caveat</mark> section." aria-labelledby="h1">
+<section class="sec sec--navy case-hero" data-says="Seven entries. Every one has a <mark>caveat</mark> section." aria-labelledby="h1">
 <div class="wrap">
 <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a> / Experiments</nav>
 <h1 id="h1">All experiments</h1>
@@ -360,7 +360,7 @@ def work_index():
 </div>
 </section>
 <section class="sec sec--paper" aria-label="Experiments">
-<div class="wrap"><h2 class="sr">The six experiments</h2><div class="rows">
+<div class="wrap"><h2 class="sr">The seven experiments</h2><div class="rows">
 {rows_html(skip_first=False)}
 </div></div>
 </section>
@@ -377,7 +377,7 @@ def work_index():
 {contact()}
 </main>
 {footer()}
-''' + chrome_end("Six entries. Every one has a <mark>caveat</mark> section.")
+''' + chrome_end("Seven entries. Every one has a <mark>caveat</mark> section.")
 
 
 # ------------------------------------------------------------------ CASE pages
@@ -387,13 +387,13 @@ def case_page(i):
     prev_p = PROJECTS[i - 1] if i > 0 else PROJECTS[-1]
     next_p = PROJECTS[i + 1] if i < len(PROJECTS) - 1 else PROJECTS[0]
     path = f'/work/{p["slug"]}/'
-    is_code = p["slug"] in ("mf4-log-analytics", "python-test-automation", "dsa-learning")
+    is_code = p["slug"] in ("mf4-log-analytics", "python-test-automation", "dsa-learning", "sql-visual-studio")
     work = {"@type": "SoftwareSourceCode" if is_code else "CreativeWork", "@id": SITE + path + "#work", "name": p["title"], "url": SITE + path,
             "description": p["meta_desc"], "author": {"@id": SITE + "/#anuj"}, "dateModified": UPDATED, "inLanguage": "en",
             "sameAs": [p["repo"]]}
     if is_code:
         work["codeRepository"] = p["repo"]
-        work["programmingLanguage"] = "Python"
+        work["programmingLanguage"] = "JavaScript" if p["slug"] == "sql-visual-studio" else "Python"
     ld = {"@context": "https://schema.org", "@graph": [PERSON, WEBSITE, work, crumbs_ld([("Home", "/"), ("Experiments", "/work/"), (p["title"], path)])]}
     facts = "".join(f'<div><dt class="mono">{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in p["facts"])
     live = f'<a class="pill pill--lg" href="{p["live"]}" rel="external" target="_blank">{esc(c.get("live_label", "Open the live demo"))} {OUT}</a>' if p["live"] else ""
@@ -490,7 +490,7 @@ def lab_log():
 <div class="legend mono" aria-hidden="true"><span><i style="background:var(--accent)"></i>built</span><span><i style="background:var(--sky)"></i>learned</span><span><i style="background:var(--phos)"></i>wrote</span><span><i style="border-style:dashed"></i>next</span></div>
 <h2 class="sr">Log entries, newest first</h2>
 <ol class="log">
-<li data-k="next" data-reveal><div class="when mono"><time datetime="2026-10">Now</time><span class="kind">next</span></div><h3>Crio.Do DA-201 (data analytics) in progress</h3><p>The capstone comes after the coursework. It will become entry 07 on this site.</p></li>
+<li data-k="next" data-reveal><div class="when mono"><time datetime="2026-10">Now</time><span class="kind">next</span></div><h3>Crio.Do DA-201 (data analytics) in progress</h3><p>The capstone comes after the coursework. It will become entry 08 on this site.</p></li>
 {log_html(LOG)}
 </ol>
 <p class="muted" style="margin-top:34px;font-size:.95rem">Course dates are shown by month. Certificates are on <a href="{LINKEDIN}" rel="me external" target="_blank">LinkedIn</a>.</p>

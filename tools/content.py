@@ -12,7 +12,7 @@ LINKEDIN = "https://www.linkedin.com/in/anuj-n-478690143/"
 GITHUB = "https://github.com/Anuj-Nagar-0910"
 SUBSTACK = "https://unfogit.substack.com/"
 EMAIL_U, EMAIL_D = "anuj456nagar", "gmail.com"
-UPDATED = "2026-10-26"
+UPDATED = "2026-12-15"
 
 # ------------------------------------------------------------------ writing (UnFogIt)
 # (date, tag, title, slug-url). Title is split at the first ": " into headline + deck.
@@ -44,7 +44,17 @@ PROJECTS = [
         facts=[("Period", "Built and published Oct 2026"), ("Stack", "Python, pandas, NumPy, asammdf, HTML/JS dashboard"), ("Data", "Synthetic demo recordings (no proprietary logs)"), ("Licence", "MIT, open source")],
     ),
     dict(
-        slug="chatgpt-review-analysis", n="02", title="ChatGPT Review Analysis",
+        slug="sql-visual-studio", n="02", title="SQL Visual Studio",
+        short="SQL is written in one order and runs in another. Can you watch it run?",
+        tools=["SQL", "SQLite", "WebAssembly", "JavaScript"], period="Dec 2026",
+        repo="https://github.com/Anuj-Nagar-0910/sql-visual-explainer",
+        live="https://sqlvisualstudio.com/",
+        meta_title="SQL Visual Studio: See How a SQL Query Really Runs",
+        meta_desc="A browser-only SQL studio that shows how a query really runs, step by step, with 260 graded challenges. SQLite on WebAssembly, no backend. Built with AI help.",
+        facts=[("Period", "Built and published Dec 2026"), ("Stack", "SQLite via WebAssembly (sql.js), vanilla HTML, CSS and JavaScript"), ("Hosting", "Cloudflare Pages, no backend, nothing to install"), ("Built", "With AI assistance"), ("Licence", "MIT, open source")],
+    ),
+    dict(
+        slug="chatgpt-review-analysis", n="03", title="ChatGPT Review Analysis",
         short="What do 193,148 app reviews actually say?",
         tools=["Python", "TextBlob", "NLP", "Jupyter"], period="Oct 2026",
         repo="https://github.com/Anuj-Nagar-0910/Chat-Gpt-Review-Analysis",
@@ -54,7 +64,7 @@ PROJECTS = [
         facts=[("Period", "Built Oct 2026; reviews Jul 2023 to Aug 2024"), ("Stack", "Python 3.12, pandas, TextBlob, NLTK, seaborn, scikit-learn"), ("Data", "196,727 raw reviews, 193,148 after cleaning"), ("Context", "Crio.Do DA-201, session 5")],
     ),
     dict(
-        slug="it-expenditure-powerbi", n="03", title="Global IT Spend in Power BI",
+        slug="it-expenditure-powerbi", n="04", title="Global IT Spend in Power BI",
         short="Where does a $900M plan drift from the forecast and the actuals?",
         tools=["Power BI", "DAX", "Power Query", "Python EDA"], period="Oct 2026",
         repo="https://github.com/Anuj-Nagar-0910/it-expenditure-analysis-powerbi",
@@ -64,7 +74,7 @@ PROJECTS = [
         facts=[("Period", "Built Oct 2026"), ("Stack", "Power BI Desktop, DAX, Power Query, Python notebook"), ("Data", "93,729 rows, 7 business areas, 30 countries"), ("Context", "Crio.Do DA-201, session 7")],
     ),
     dict(
-        slug="coke-sales-analysis", n="04", title="Coca-Cola US Sales in Excel",
+        slug="coke-sales-analysis", n="05", title="Coca-Cola US Sales in Excel",
         short="Selling more is not the same as earning more.",
         tools=["Excel", "SUMIFS", "Dashboards"], period="Oct 2026",
         repo="https://github.com/Anuj-Nagar-0910/Coke-Sales-Analysis",
@@ -74,7 +84,7 @@ PROJECTS = [
         facts=[("Period", "Built Oct 2026; data covers 2021"), ("Stack", "Microsoft Excel: SUMIFS, conditional formatting, data validation"), ("Data", "3,888 invoice lines, 4 retailers, 50 states"), ("Context", "Crio.Do DA-201, session 4")],
     ),
     dict(
-        slug="python-test-automation", n="05", title="Python Test Automation Framework",
+        slug="python-test-automation", n="06", title="Python Test Automation Framework",
         short="CAN tests that run, report and publish themselves on every push.",
         tools=["pytest", "Allure", "GitHub Actions", "python-can"], period="Mar 2026",
         repo="https://github.com/Anuj-Nagar-0910/python-testing-automation",
@@ -84,7 +94,7 @@ PROJECTS = [
         facts=[("Period", "Built Mar 2026"), ("Stack", "Python 3.11, pytest, Allure, GitHub Actions, python-can"), ("Data", "Simulated CAN messages, no hardware"), ("Licence", "GPL-3.0, open source")],
     ),
     dict(
-        slug="dsa-learning", n="06", title="Python DSA Learning Log",
+        slug="dsa-learning", n="07", title="Python DSA Learning Log",
         short="26 practice files and 9 interactive note pages, in public.",
         tools=["Python", "Algorithms", "Data structures"], period="Mar to May 2026",
         repo="https://github.com/Anuj-Nagar-0910/DSA_Learning",
@@ -103,14 +113,12 @@ SKETCHES = [
     ("langchain-n8n-pipelines", "Jul 2025", "Placeholder repo for a LangChain and n8n document-to-questions idea. Early prototype, not a finished pipeline.", "https://github.com/Anuj-Nagar-0910/langchain-n8n-pipelines"),
     ("Trending-Media-Dashboard", "Jul 2025", "An n8n automation idea for a trending-media dashboard. Early prototype.", "https://github.com/Anuj-Nagar-0910/Trending-Media-Dashboard"),
 ]
-SKETCH_PAGES = [
-    ("Interactive guide: an n8n Medium article agent", "/interactive-medium-guide.html"),
-    ("Jingle research guide", "/jingle-research-guide.html"),
-]
+SKETCH_PAGES = []
 
 # ------------------------------------------------------------------ lab log (dated, newest first)
 # kind: built | learned | wrote | next
 LOG = [
+    ("2026-12-15", "built", "SQL Visual Studio goes live", "A browser-only SQL studio that shows how a query really runs, with 260 graded challenges across 7 tracks. Built with AI assistance, runs SQLite on WebAssembly, no backend.", "/work/sql-visual-studio/"),
     ("2026-10-26", "built", "MF4 Log Analytics goes public", "Open-sourced the pipeline and dashboard, with a synthetic demo recording so anyone can run it, plus an interactive workflow page.", "/work/mf4-log-analytics/"),
     ("2026-10-26", "built", "Global IT spend dashboard in Power BI", "Plan versus forecast versus actual on 93,729 rows, with DAX measures, Power Query prep and a Python EDA notebook.", "/work/it-expenditure-powerbi/"),
     ("2026-10-23", "wrote", "Twelve new UnFogIt explainers", "Between 23 and 26 October: dark energy, quantum error correction, plant biosensors and more. Each takes a paper too dense for headlines and says what it found, in plain words.", "/writing/"),
@@ -130,7 +138,7 @@ LOG = [
 MONTH_ONLY = {"2026-07-15", "2026-06-15", "2026-05-15", "2026-04-15"}
 
 BENCH = [
-    ("In progress", "Finish the Crio.Do DA-201 capstone", "The data analytics programme has one big project left. It goes on this site as entry 07 when it is done."),
+    ("In progress", "Finish the Crio.Do DA-201 capstone", "The data analytics programme has one big project left. It goes on this site as entry 08 when it is done."),
     ("Plan", "A second analytics project on public telemetry data", "Same habits as the MF4 work (two methods, a clear verdict, honest caveats), but on data anyone can download and check."),
     ("Plan", "A chart in every UnFogIt piece", "Pull one number out of each paper and draw it, so a reader can see the claim as well as read it."),
 ]
@@ -148,6 +156,9 @@ CHIPS = [
     ("pytest", "repo", "https://github.com/Anuj-Nagar-0910/python-testing-automation"),
     ("GitHub Actions", "repo", "https://github.com/Anuj-Nagar-0910/python-testing-automation"),
     ("D3.js", "repo", "https://github.com/Anuj-Nagar-0910/smart-dashboard-demos"),
-    ("SQL", "course", "/lab-log/"),
+    ("SQL", "repo", "https://github.com/Anuj-Nagar-0910/sql-visual-explainer"),
+    ("SQLite", "repo", "https://github.com/Anuj-Nagar-0910/sql-visual-explainer"),
+    ("WebAssembly", "repo", "https://github.com/Anuj-Nagar-0910/sql-visual-explainer"),
+    ("JavaScript", "repo", "https://github.com/Anuj-Nagar-0910/sql-visual-explainer"),
     ("Tableau", "course", "/lab-log/"),
 ]

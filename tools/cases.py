@@ -57,6 +57,45 @@ CASES["mf4-log-analytics"] = dict(
     ],
 )
 
+# ============================================================ 02 SQL Visual Studio
+CASES["sql-visual-studio"] = dict(
+    says="SQL is <mark>written</mark> in one order and runs in another.",
+    lede="Most people learn SQL by reading the result, not the process. This studio runs your query in the browser and shows each step of how the database gets there, so you can see where rows appear, vanish or multiply.",
+    live_label="Open SQL Visual Studio",
+    beats=[
+        ("Q", "Question", "Why does a query that reads fine return the wrong rows?", """
+<p>SQL is written starting with <code>SELECT</code>, but the database evaluates <code>FROM</code> and the joins first. That gap is behind many beginner mistakes: a filter that silently turns an outer join into an inner one, <code>= NULL</code> that never matches, an average that comes out as a whole number, a join that multiplies rows.</p>
+<p>A result table shows the end of the story. I wanted a tool that shows the middle, and lets a learner practise on real queries instead of reading about them.</p>
+""" + table(["Order you write it", "Order it runs"], [
+            ["1. SELECT", "1. FROM and JOIN"], ["2. FROM", "2. WHERE"], ["3. WHERE", "3. GROUP BY"], ["4. GROUP BY", "4. HAVING"],
+            ["5. HAVING", "5. SELECT (and window functions)"], ["6. ORDER BY", "6. ORDER BY"], ["7. LIMIT", "7. LIMIT"]]) + """
+"""),
+        ("M", "Method", "Run SQLite in the browser, and trace the query as it runs", """
+<ol>
+<li><b>Run it locally.</b> The database is SQLite compiled to WebAssembly (<code>sql.js</code>). Your queries run on your device; there is no server and nothing to install.</li>
+<li><b>Trace the steps.</b> A step-by-step visualizer follows the real evaluation order, with a plan diagram for CTEs, subqueries, window functions, <code>ROLLUP</code> and set operations. A Row Journey Tracer follows a single row through each step.</li>
+<li><b>Explain it.</b> A plain-English query story, what-if toggles that switch a clause on and off, and an <code>EXPLAIN</code> view with a performance waterfall on a 5,000-row table.</li>
+<li><b>Warn about traps.</b> A flaw detector flags common mistakes (<code>= NULL</code>, outer-join filters in <code>WHERE</code>, <code>NOT IN</code> with NULLs, integer division, join fan-out, alias reuse) and offers a one-click fix.</li>
+<li><b>Let people practise.</b> Live-graded challenges, concept cards with flashcards, ER diagrams, and a visual query builder that converts to SQL and back.</li>
+</ol>
+<p><b>Built with AI assistance.</b> I say that up front, because it is how the project was made.</p>
+"""),
+        ("R", "Result", "A free studio with 260 graded challenges, 70 examples and 5 datasets", kpis([("260", "live-graded challenges in 7 tracks"), ("70", "runnable examples"), ("51", "concept cards across 10 topics"), ("5", "practice datasets")]) + """
+<p>Challenges by track:</p>
+""" + table(["Track", "Challenges"], [["Foundations", "36"], ["Joins", "38"], ["Grouping", "38"], ["Windows &amp; CTEs", "38"], ["Complex Schemas", "36"], ["Date &amp; Time", "34"], ["Bug Hunts", "40"]], num_cols=(1,)) + """
+<p>The five datasets are HR &amp; Staff, E-commerce, Web Analytics, Banking &amp; FinTech and Healthcare &amp; Clinical. Query text can be translated for PostgreSQL, MySQL, SQL Server, Oracle and Snowflake/BigQuery. It installs as an app from the browser, and it is open source under the MIT licence.</p>
+"""),
+        ("C", "Caveat", "What it is, and what it isn’t", """
+<ul>
+<li>It runs <b>SQLite</b>. The dialect translator shows how a query would be written for other databases, but only SQLite runs in the browser.</li>
+<li>The datasets are <b>practice data</b>, small enough to run instantly. The 5,000-row performance view shows the idea of a query plan; it is not a benchmark of a production database.</li>
+<li>It is <b>new</b>. The first version was published in December 2026, so it has few users and little feedback so far.</li>
+<li>It is <b>built with AI assistance</b>, as the label on this page says.</li>
+</ul>
+"""),
+    ],
+)
+
 # ============================================================ 02 ChatGPT reviews
 CASES["chatgpt-review-analysis"] = dict(
     says="Stars say <mark>how much</mark>. Text says why.",
